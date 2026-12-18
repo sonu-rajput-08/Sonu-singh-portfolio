@@ -44,7 +44,7 @@ function Hero({ onOpenCV }) {
             {profileData.roleLines.map((line) => (
               <span
                 key={line}
-                className="inline-block bg-[#f4f4f3] px-3.5 py-1 shadow-[0_2px_12px_rgba(27,29,33,0.04)]"
+                className="px-3.5 py-1"
               >
                 {line}
               </span>

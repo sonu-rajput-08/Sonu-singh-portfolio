@@ -13,7 +13,7 @@ function Education() {
         </p>
 
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#1b1d21] mb-12">
-          <span className="bg-[#f4f4f3] px-3 py-0.5 inline-block">
+          <span className="">
             Academic Background
           </span>
         </h2>

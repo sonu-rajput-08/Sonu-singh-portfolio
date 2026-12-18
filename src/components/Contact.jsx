@@ -141,7 +141,7 @@ function Contact() {
           </p>
 
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#1b1d21] mb-12">
-            <span className="bg-[#f4f4f3] px-3 py-0.5 inline-block">
+            <span className="">
               Let&apos;s Work Together
             </span>
           </h2>
@@ -312,8 +312,8 @@ function Contact() {
                 <div
                   role="status"
                   className={`rounded-2xl px-4 py-3 text-xs leading-5 border ${submitResult.type === "success"
-                      ? "bg-emerald-50 border-emerald-200 text-emerald-900"
-                      : "bg-rose-50 border-rose-200 text-rose-900"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                    : "bg-rose-50 border-rose-200 text-rose-900"
                     }`}
                 >
                   <p className="font-medium">{submitResult.text}</p>

@@ -106,7 +106,7 @@ function Navbar({ onOpenCV }) {
 
           <div className="pointer-events-auto flex items-center gap-3">
             <span className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f4f4f3]/80 backdrop-blur-md border border-[#1b1d21]/10 text-xs font-medium text-[#2f3644]">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+              {/* <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" /> */}
               {profileData.availability}
             </span>
             <button
@@ -135,11 +135,10 @@ function Navbar({ onOpenCV }) {
               key={item.id}
               href={`#${item.id}`}
               aria-label={item.label}
-              className={`group relative flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 ${
-                isActive
+              className={`group relative flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 ${isActive
                   ? "bg-[#f4f4f3] text-[#1b1d21] shadow-sm scale-105"
                   : "text-[#b6bcc7] hover:text-white hover:bg-white/10"
-              }`}
+                }`}
             >
               <NavIcon id={item.id} active={isActive} />
               <span className="pointer-events-none absolute left-14 px-2.5 py-1 rounded-md bg-[#1b1d21] text-[#f4f4f3] text-xs font-medium whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shadow-md">
@@ -162,11 +161,10 @@ function Navbar({ onOpenCV }) {
               key={item.id}
               href={`#${item.id}`}
               aria-label={item.label}
-              className={`flex items-center justify-center w-9 h-9 rounded-full transition-all ${
-                isActive
+              className={`flex items-center justify-center w-9 h-9 rounded-full transition-all ${isActive
                   ? "bg-[#f4f4f3] text-[#1b1d21]"
                   : "text-[#c7cbd3] hover:text-white"
-              }`}
+                }`}
             >
               <NavIcon id={item.id} active={isActive} />
             </a>
