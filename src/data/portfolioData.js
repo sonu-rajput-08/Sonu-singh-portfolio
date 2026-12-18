@@ -6,6 +6,8 @@ export const profileData = {
   tagline:
     "I am a passionate software developer focused on building modern, responsive, and scalable web applications—combining Java & Spring Boot backends with clean React interfaces and SQL databases.",
   email: "sonu.01singh.rajput@gmail.com",
+  // Paste your Formspree endpoint URL here, e.g. "https://formspree.io/f/xxxxxxxx"
+  formspreeEndpoint: "https://formspree.io/f/mjyreaol",
   github: "https://github.com/sonu-rajput-08",
   linkedin: "https://www.linkedin.com/in/sonu-kumar-1b177636b/",
   availability: "Open to Software Engineering Internships & Full-Stack Roles",
