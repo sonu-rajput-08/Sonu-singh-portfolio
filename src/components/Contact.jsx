@@ -35,7 +35,7 @@ function Contact() {
   const openMailFallback = () => {
     const subject = encodeURIComponent(
       formState.subject.trim() ||
-        `Portfolio Inquiry from ${formState.name || "Visitor"}`
+      `Portfolio Inquiry from ${formState.name || "Visitor"}`
     );
     const body = encodeURIComponent(
       `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`
@@ -63,25 +63,25 @@ function Contact() {
     try {
       const payload = isUsingFormspree
         ? {
-            name: formState.name.trim(),
-            email: formState.email.trim(),
-            subject: formState.subject.trim() || "New Portfolio Contact Message",
-            message: formState.message.trim(),
-            _subject:
-              formState.subject.trim() ||
-              `Portfolio Message from ${formState.name.trim()}`,
-          }
+          name: formState.name.trim(),
+          email: formState.email.trim(),
+          subject: formState.subject.trim() || "New Portfolio Contact Message",
+          message: formState.message.trim(),
+          _subject:
+            formState.subject.trim() ||
+            `Portfolio Message from ${formState.name.trim()}`,
+        }
         : {
-            name: formState.name.trim(),
-            email: formState.email.trim(),
-            subject: formState.subject.trim() || "New Portfolio Contact Message",
-            message: formState.message.trim(),
-            _subject:
-              formState.subject.trim() ||
-              `Portfolio Message from ${formState.name.trim()}`,
-            _template: "table",
-            _captcha: "false",
-          };
+          name: formState.name.trim(),
+          email: formState.email.trim(),
+          subject: formState.subject.trim() || "New Portfolio Contact Message",
+          message: formState.message.trim(),
+          _subject:
+            formState.subject.trim() ||
+            `Portfolio Message from ${formState.name.trim()}`,
+          _template: "table",
+          _captcha: "false",
+        };
 
       const response = await fetch(activeEndpoint, {
         method: "POST",
@@ -96,7 +96,7 @@ function Contact() {
       const isSuccess = isUsingFormspree
         ? response.ok
         : response.ok &&
-          (data.success === true || data.success === "true" || !data.message);
+        (data.success === true || data.success === "true" || !data.message);
 
       if (!isSuccess) {
         const formspreeError = Array.isArray(data.errors)
@@ -104,8 +104,8 @@ function Contact() {
           : "";
         throw new Error(
           formspreeError ||
-            data.message ||
-            "Form submission could not be completed."
+          data.message ||
+          "Form submission could not be completed."
         );
       }
 
@@ -236,7 +236,7 @@ function Contact() {
                     onChange={(e) =>
                       setFormState((prev) => ({ ...prev, name: e.target.value }))
                     }
-                    placeholder="Alex Sharma"
+                    placeholder="Your Name"
                     className="w-full px-4 py-3 rounded-xl bg-[#e7e8ea]/80 border border-[#1b1d21]/10 text-sm text-[#1b1d21] placeholder:text-[#7a808a] focus:outline-none focus:border-[#2f3644] disabled:opacity-60"
                   />
                 </div>
@@ -258,13 +258,13 @@ function Contact() {
                     onChange={(e) =>
                       setFormState((prev) => ({ ...prev, email: e.target.value }))
                     }
-                    placeholder="alex@example.com"
+                    placeholder="email@example.com"
                     className="w-full px-4 py-3 rounded-xl bg-[#e7e8ea]/80 border border-[#1b1d21]/10 text-sm text-[#1b1d21] placeholder:text-[#7a808a] focus:outline-none focus:border-[#2f3644] disabled:opacity-60"
                   />
                 </div>
               </div>
 
-              <div>
+              {/* <div>
                 <label
                   htmlFor="contact-subject"
                   className="block text-xs font-mono-code uppercase tracking-wider text-[#525862] mb-2"
@@ -284,7 +284,7 @@ function Contact() {
                   placeholder="Internship / Full-Stack Project Inquiry"
                   className="w-full px-4 py-3 rounded-xl bg-[#e7e8ea]/80 border border-[#1b1d21]/10 text-sm text-[#1b1d21] placeholder:text-[#7a808a] focus:outline-none focus:border-[#2f3644] disabled:opacity-60"
                 />
-              </div>
+              </div> */}
 
               <div>
                 <label
@@ -303,7 +303,7 @@ function Contact() {
                   onChange={(e) =>
                     setFormState((prev) => ({ ...prev, message: e.target.value }))
                   }
-                  placeholder="Tell me about the role, project, or idea..."
+                  placeholder="write your message here"
                   className="w-full px-4 py-3 rounded-xl bg-[#e7e8ea]/80 border border-[#1b1d21]/10 text-sm text-[#1b1d21] placeholder:text-[#7a808a] focus:outline-none focus:border-[#2f3644] resize-none disabled:opacity-60"
                 />
               </div>
@@ -311,11 +311,10 @@ function Contact() {
               {submitResult && (
                 <div
                   role="status"
-                  className={`rounded-2xl px-4 py-3 text-xs leading-5 border ${
-                    submitResult.type === "success"
+                  className={`rounded-2xl px-4 py-3 text-xs leading-5 border ${submitResult.type === "success"
                       ? "bg-emerald-50 border-emerald-200 text-emerald-900"
                       : "bg-rose-50 border-rose-200 text-rose-900"
-                  }`}
+                    }`}
                 >
                   <p className="font-medium">{submitResult.text}</p>
                   {submitResult.type === "error" && (
